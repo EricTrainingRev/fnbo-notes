@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 
+        Img elements are used to render pictures in your
+        page: you can provide a src attribute to a local
+        file (like below) or you can provide an http link
+        to the image you want to display
+
+        If the image can not be displayed (wrong file path,
+        resource no longer at the http location, etc.) then
+        whatever text you provide to the alt attribute
+        will display instead
+    -->
+    <img 
+        src="img/DOM.png" 
+        alt="image of the DOM"
+    >
+
+    <!-- 
+        a elements are used to create hyper-links to other resources:
+        these can be new web pages, or other parts of the web page
+        you are on
+    -->
+    <a href="https://www.wikipedia.org/">Go to Wikipedia</a>
+
+    <!-- 
+        Whenever you want to allow users to choose between multiple
+        options, one way to do this is through the select element.
+        Select elements contain multiple option elements which can
+        be used to facilitate further action
+    -->
+    <p>Pick your favorite animal</p>
+    <select>
+        <!-- 
+            Keep in mind that option elements have both text content
+            (the text between the tags) and values determined by the
+            value attribute. These do not need to be the same, but both
+            should represent the option that is chosen. Make your text
+            content human friendly (easy to read) and make the value of
+            the option programming friendly (easy to integrate in your
+            code)
+
+            If you want to organize your options into sub groups you can
+            use the optgroup element. Make sure to provide a value for the
+            label attribute so that the label is shown in the browser
+        -->
+        <optgroup label="Animals">
+            <option value="1">Cat</option>
+            <option value="2">Dog</option>            
+        </optgroup>
+
+    </select>
+</body>
+</html>

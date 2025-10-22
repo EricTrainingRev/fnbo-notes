@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Custom Web Page</title>
+</head>
+<body>
+    <!-- 
+        these p elements can be used to put basic text on
+        your web page: they are block elements, so they
+        will render on separate rows in the viewport
+    -->
+    <p>This is inside my p element</p>
+    <p>This is also inside my p element</p>
+
+    <!--  
+        Input Elements allow for users to provide information
+        to the web page in a multitude of ways. It can be
+        as simple as entering text, like for a username, or
+        it can be used to upload files, etc.
+
+        input elements are typically in-line elements, meaning
+        they will render next to one another horizontally instead
+        of vertically (keep in mind if next to a block element,
+        the block element will still render on its own line)
+
+        Some key attributes:
+        - type: determines what kind of input the user can provide
+        - value: determines the default content of the input
+    -->
+    <input type="text" value="initial value"> 
+    <input type="password">
+    <input type="range" value="-5" min="-10" max="10">
+    <input type="file">
+    <input type="number" min="0" max="10">
+
+    <!-- 
+        Anytime you want to make an ordered or unordered list
+        on your page you can use the <ol> and <ul> elements
+        respectively
+    -->
+    <p>My favorite animals</p>
+    <ol>
+        <!-- 
+            For each thing you want to include in your list
+            you put it inside of a <li> element
+        -->
+        <li>cat</li>
+        <li>dog</li>
+    </ol>
+
+    <p>grocery list</p>
+    <!-- 
+        the <ul> element works similar to <ol> in that it takes
+        a group of <li> and formats them in a list. The key 
+        difference is the unordered list will default to using
+        a bullet point instead of numbers for each element in
+        the list
+    -->
+    <ul>
+        <!-- 
+            Note how we use the same <li> element: the
+            parent list element determines what structure
+            and icons are used to delineate the items
+        -->
+        <li>fruits</li>
+        <li>milk</li>
+        <li>chocolate</li>
+    </ul>
+
+    <!-- 
+        Buttons are very common on web pages: typically when
+        a user is ready for an action to be accomplished they
+        click a button that relates to the action they desire
+        to take (login, register, upload, etc.)
+    -->
+    
+    <button>currently does nothing</button>
+    <button onclick="console.log('Hello world!')">greeting</button>
+    
+    <!-- 
+        An important attribute for all elements is the id
+        attribute: the id attribute is meant to provide a
+        unique identifier for the element it is attributed
+        to.
+    -->
+    <p id="myName">Eric</p>
+    <button onclick="console.log(`Hello ${myName.textContent}`)" >get personalized greeting</button>
+
+    <!-- 
+        Form elements hold a collection of other elements to
+        help facilitate gathering user input and then performing
+        actions with that data
+
+        Within the form tag itself there are three main attributes:
+        - method: determines what kind of http request is made (post or get)
+        - action: determines the URI of the request that is made
+        - target: determines where the request should be resolved
+    -->
+    <form 
+        method="get" 
+        action="https://www.somewebsite.com/login" 
+        target="_blank"
+    >
+    <!-- 
+        Inside your forms you will typically have labels and inputs
+        - labels are meant to provide context for their associated input
+          (is it a username input, a password input, file upload, etc.)
+        - Inputs work as expected: the user provides whatever details are
+          expected
+    -->
+        <label for="usernameInput"> Username </label>
+        <input 
+            type="text" 
+            id="usernameInput" 
+            placeholder="exampleUsername"
+            required
+        >
+        <label for="passwordInput"> Password </label>
+        <input 
+            type="password" 
+            id="passwordInput"
+            required    
+        >
+        <input type="submit">
+    </form>
+
+    <!-- 
+        We have already seen a few examples of elements that contain
+        other elements (think forms with their inputs and labels and
+        ordered and unordered lists with their list items). We also
+        have the ability to create our own groupings using elements
+        like <div> and <span>
+    -->
+    <div>
+        <!-- 
+            The elements in this div container will render normally as
+            expected: in the DOM, however, they will exist as children
+            of their parent div
+        -->
+        <p>This is inside of a div</p>
+        <p>This is also inside of a div</p>
+        <!-- 
+            Spans are used in-line when you want to target some elements
+            or content within another element. This is a particularly useful
+            tool when you want to apply some styling to part of an element
+            but not all of the element
+        -->
+        <p>This p element has <span>a span encompassing</span> some of the text</p>
+    </div>
+
+    <!-- 
+        So far for containers we have looked at non-semantic containers: 
+        what this means is their use case is arbitrary: we get to decide 
+        what the purpose of the organization is for. Unlike div and span,
+        there are a collection of container elements known as semantic 
+        elements that provide a pre-determined meaning for the organization
+    -->
+
+    <header>
+        <!-- 
+            This header section could be used to hold the content
+            at the top of your page, such as nav bars, greetings,
+            welcome banners, etc.
+        -->
+    </header>
+    <main>
+        <!-- 
+            This main section could be used to organize the meat of
+            the page: the actual stuff that the user visited the page
+            to interact with
+        -->
+    </main>
+    <footer>
+        <!-- 
+            This footer section could be used to organize the end content
+            of the page, such as copyright information, about us links,
+            contact links, etc.
+        -->
+    </footer>
+
+    <!-- 
+        Anytime you need to organize information in columns and rows, tables
+        will be your best bet. Tables are composed of multiple elements:
+        - table: this is the parent element for everything, all table 
+                 resources are placed inside of the table
+        - thead: this is the header element of the table: the column
+                 names should be stored in this element
+        - tbody: this is the body element of the table: the actual table
+                 content will go inside of this element
+        - tr:    this is the table row element: for each row you want in
+                 your table, you need a tr element
+        - th:    this is the table header element: it can be used to provide
+                 a title or name for a column
+        - td:    this is a table data element: it is used to hold actual values
+                 for your table
+    -->
+    <table>
+        <!-- All our table resources will go between the table tags -->
+         <thead>
+            <!-- All our heading information will go here -->
+             <tr>
+                <!-- We put our column headers here -->
+                <th>Column 1</th> <th>Column 2</th>
+            </tr>
+         </thead>
+         <tbody>
+            <!--  All our table content will go here -->
+              <tr>
+                <td>data 1</td> <td>data 2</td> <td>data 5</td> <td>data 6</td>
+              </tr>
+              <!-- 
+                for each row we want we create a tr element
+                and place the appropriate td content inside
+              -->
+              <tr>
+                <td>data 3</td> <td>data 4</td>
+              </tr>
+         </tbody>
+    </table>
+
+</body>
+</html>

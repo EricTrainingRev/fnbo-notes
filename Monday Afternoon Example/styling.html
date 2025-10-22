@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Styling Example</title>
+    <style>
+        /* 
+            The css rules below target elements based on their tag: in
+            this case, h1 and p elements have the given styling applied
+        */
+        h1{
+            color: blue;
+        }
+
+        p{
+            color: brown;
+        }
+
+        /* 
+            classes can be used for applying CSS to one or more elements
+            that have the class applied. a dot is put in front of the
+            class name to indicate that the text is in reference to a
+            class
+        */
+        .center{
+            text-align: center;
+        }
+
+        /* 
+            To use a Pseudo-Class selector you put a colon
+            after your regular selector and choose an augment of 
+            your choice: the example below only applies the given
+            styling when the element with the class has the mouse hovering
+            over it
+        */
+        .pseudo-class:hover{
+            background: pink;
+        }
+
+        /* 
+            To use a Pseudo-Element selector you use two colons and
+            identify the part or area of the element selected you want
+            to target with styling
+        */
+        #pseudoElementExample::first-letter{
+            color: aqua;
+        }
+    </style>
+    <link rel="stylesheet" href="styling.css">
+</head>
+<body>
+    <!--     
+        You can apply styling directly to elements through their style 
+        attribute. If there is a conflict between the inline style and
+        internal or external styling the inline styling takes priority
+    -->
+    <p style=" color: red ; background: green ; text-align: right;">This is my humble p element</p>
+
+    <!-- styling defined in a style element will be applied to the whole page -->
+    <div class="center">
+        <h1>This is the header for my div</h1>
+        <p>This is the first p element in my div</p>
+        <p>This is the second p element in my div</p>
+    </div>
+
+    <div id="externalExample">
+        <h3>This is the header for our external styling example</h3>
+        <p>This is the p element for our external styling example</p>
+    </div>
+
+    <!-- this button will turn pink when the mouse is over it -->
+    <button class="pseudo-class">Hover over me to see some styling</button>
+    <!-- the first letter of this p element will have custom styling applied -->
+    <p id="pseudoElementExample">This p element has uses a pseudo-element selector to apply styling</p>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+/* 
+    External styling is defined in a location outside
+    of the html file and linked via a link element
+*/
+
+/* 
+    Whenever you want to target an element by its id
+    you use the # and then provide the value of the id
+*/
+#externalExample{
+    /* 
+        Keep in mind, any styling applied to the margin,
+        border, or padding of an element is specific 
+        to the element it is applied: this border styling
+        does not get applied to children of the element
+        with the given id
+    */
+    border: 5px solid purple;
+}
